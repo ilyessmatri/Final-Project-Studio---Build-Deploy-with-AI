@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Daily Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-bullseye"></i> Daily Task Manager</h1>
+            <p>Complete tasks, earn rewards, build streaks!</p>
+        </header>
+
+        <!-- Statistics Dashboard -->
+        <div class="stats-dashboard">
+            <div class="stat-card money">
+                <i class="fas fa-coins"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalMoney">0</span>
+                    <span class="stat-label">Money</span>
+                </div>
+            </div>
+            <div class="stat-card experience">
+                <i class="fas fa-star"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalXP">0</span>
+                    <span class="stat-label">Experience</span>
+                </div>
+            </div>
+            <div class="stat-card streak">
+                <i class="fas fa-fire"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="currentStreak">0</span>
+                    <span class="stat-label">Streak</span>
+                </div>
+            </div>
+            <div class="stat-card items">
+                <i class="fas fa-backpack"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalItems">0</span>
+                    <span class="stat-label">Items</span>
+                </div>
+            </div>
+            <div class="stat-card products">
+                <i class="fas fa-box"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalProducts">0</span>
+                    <span class="stat-label">Products</span>
+                </div>
+            </div>
+            <div class="stat-card badges">
+                <i class="fas fa-trophy"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalBadges">0</span>
+                    <span class="stat-label">Badges</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Task Creation Panel -->
+            <div class="panel task-creation">
+                <h2><i class="fas fa-plus-circle"></i> Create New Task</h2>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input type="text" id="taskTitle" placeholder="Enter task title..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+                        <textarea id="taskDescription" placeholder="Describe your task..." rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="timeLimit">Time Limit (hours)</label>
+                        <select id="timeLimit">
+                            <option value="1">1 Hour</option>
+                            <option value="2">2 Hours</option>
+                            <option value="4">4 Hours</option>
+                            <option value="8">8 Hours</option>
+                            <option value="12">12 Hours</option>
+                            <option value="24" selected>24 Hours</option>
+                            <option value="48">48 Hours</option>
+                            <option value="72">72 Hours</option>
+                            <option value="168">1 Week</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Difficulty Level</label>
+                        <div class="difficulty-selector">
+                            <input type="radio" id="easy" name="difficulty" value="easy" checked>
+                            <label for="easy" class="difficulty-option easy">
+                                <span class="difficulty-icon">🟢</span>
+                                <span class="difficulty-text">Easy</span>
+                            </label>
+                            
+                            <input type="radio" id="normal" name="difficulty" value="normal">
+                            <label for="normal" class="difficulty-option normal">
+                                <span class="difficulty-icon">🔵</span>
+                                <span class="difficulty-text">Normal</span>
+                            </label>
+                            
+                            <input type="radio" id="medium" name="difficulty" value="medium">
+                            <label for="medium" class="difficulty-option medium">
+                                <span class="difficulty-icon">🟡</span>
+                                <span class="difficulty-text">Medium</span>
+                            </label>
+                            
+                            <input type="radio" id="hard" name="difficulty" value="hard">
+                            <label for="hard" class="difficulty-option hard">
+                                <span class="difficulty-icon">🟠</span>
+                                <span class="difficulty-text">Hard</span>
+                            </label>
+                            
+                            <input type="radio" id="veryHard" name="difficulty" value="very_hard">
+                            <label for="veryHard" class="difficulty-option very-hard">
+                                <span class="difficulty-icon">🔴</span>
+                                <span class="difficulty-text">Very Hard</span>
+                            </label>
+                            
+                            <input type="radio" id="hellHard" name="difficulty" value="hell_hard">
+                            <label for="hellHard" class="difficulty-option hell-hard">
+                                <span class="difficulty-icon">⚫</span>
+                                <span class="difficulty-text">Hell Hard</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Task
+                    </button>
+                </form>
+
+                <!-- Quick Tasks -->
+                <div class="quick-tasks">
+                    <h3><i class="fas fa-bolt"></i> Quick Tasks</h3>
+                    <div class="quick-task-grid">
+                        <button class="quick-task-btn" data-title="Morning Exercise" data-difficulty="easy" data-description="Do 30 minutes of exercise">
+                            <i class="fas fa-dumbbell"></i> Morning Exercise
+                        </button>
+                        <button class="quick-task-btn" data-title="Read 1 Hour" data-difficulty="normal" data-description="Read a book for 1 hour">
+                            <i class="fas fa-book"></i> Read 1 Hour
+                        </button>
+                        <button class="quick-task-btn" data-title="Learn New Skill" data-difficulty="medium" data-description="Spend 2 hours learning something new">
+                            <i class="fas fa-graduation-cap"></i> Learn New Skill
+                        </button>
+                        <button class="quick-task-btn" data-title="Complete Project" data-difficulty="hard" data-description="Finish a major project">
+                            <i class="fas fa-project-diagram"></i> Complete Project
+                        </button>
+                        <button class="quick-task-btn" data-title="Extreme Challenge" data-difficulty="very_hard" data-description="Take on an extreme challenge">
+                            <i class="fas fa-mountain"></i> Extreme Challenge
+                        </button>
+                        <button class="quick-task-btn" data-title="Hell Mode" data-difficulty="hell_hard" data-description="Complete an extremely difficult task">
+                            <i class="fas fa-skull"></i> Hell Mode
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Management Panel -->
+            <div class="panel task-management">
+                <div class="panel-header">
+                    <h2><i class="fas fa-tasks"></i> Your Tasks</h2>
+                    <div class="filter-controls">
+                        <select id="taskFilter">
+                            <option value="all">All Tasks</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="easy">Easy</option>
+                            <option value="normal">Normal</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                            <option value="very_hard">Very Hard</option>
+                            <option value="hell_hard">Hell Hard</option>
+                        </select>
+                        <button id="refreshBtn" class="btn btn-secondary">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="task-list" id="taskList">
+                    <!-- Tasks will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Task Details Modal -->
+        <div id="taskModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle"></h2>
+                <div id="modalContent"></div>
+                <div class="modal-actions">
+                    <button id="completeTaskBtn" class="btn btn-success">
+                        <i class="fas fa-check"></i> Complete Task
+                    </button>
+                    <button id="failTaskBtn" class="btn btn-danger">
+                        <i class="fas fa-times"></i> Fail Task
+                    </button>
+                    <button id="deleteTaskBtn" class="btn btn-warning">
+                        <i class="fas fa-trash"></i> Delete Task
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Notification -->
+        <div id="achievementNotification" class="achievement-notification">
+            <div class="achievement-content">
+                <i class="fas fa-trophy"></i>
+                <span id="achievementText"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
